@@ -97,14 +97,6 @@ h1 {
   text-wrap: pretty;
 }
 .lead-institution { display: block; font-size: .93em; color: #404640; }
-.statement {
-  font-size: 1.095rem;
-  line-height: 1.61;
-  color: #404640;
-  margin-top: 13px;
-  max-width: 62ch;
-}
-.statement strong { color: var(--ink); font-weight: 700; }
 .location {
   margin-top: 12px;
   color: var(--quiet);
@@ -143,16 +135,12 @@ h1 {
 .details {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  grid-template-areas: "experience projects" "leadership background";
   align-items: start;
   column-gap: clamp(42px, 7vw, 86px);
-  row-gap: 29px;
   padding-top: 27px;
 }
-.experience { grid-area: experience; }
-.projects { grid-area: projects; }
-.leadership { grid-area: leadership; }
-.background { grid-area: background; }
+.column { min-width: 0; }
+.column > section + section { margin-top: 29px; border-top: 1px solid var(--line); padding-top: 25px; }
 h2 {
   font-weight: 400;
   font-size: 1.42rem;
@@ -190,7 +178,7 @@ h3 {
 }
 .project + .project { margin-top: 22px; }
 .project h3 a { color: var(--ink); text-decoration-color: #aab7af; }
-.project p, .study p {
+.project p {
   font-size: .975rem;
   line-height: 1.56;
   margin-top: 5px;
@@ -201,12 +189,6 @@ h3 {
   margin-top: 18px;
   font-size: .9rem;
 }
-.leadership, .background {
-  border-top: 1px solid var(--line);
-  padding-top: 25px;
-}
-.study + .study { margin-top: 17px; }
-.education { margin-top: 27px; }
 .distinctions h2 { margin-bottom: 12px; }
 .distinctions ul { list-style: none; padding: 0; }
 .distinctions li {
@@ -238,7 +220,6 @@ h3 {
   .profiles { margin-top: 15px; gap: 22px; }
   .introduction { display: block; padding-bottom: 28px; }
   .lead { font-size: 1.66rem; letter-spacing: -.031em; }
-  .statement { margin-top: 12px; font-size: 1.05rem; }
   .location { margin-top: 11px; }
   .contact-panel {
     margin-top: 23px;
@@ -258,14 +239,18 @@ h3 {
   .document span { text-decoration: none; }
   .direct-email { margin-top: 0; width: 100%; font-size: .92rem; }
   .details { display: flex; flex-direction: column; gap: 29px; padding-top: 28px; }
-  .details > * { width: 100%; }
-  .leadership, .background, .projects { border-top: 1px solid var(--line); padding-top: 24px; }
+  .column { display: contents; }
+  .column > section, .column > section + section { width: 100%; margin-top: 0; border-top: 1px solid var(--line); padding-top: 24px; }
+  .column > .experience { order: 1; border-top: 0; padding-top: 0; }
+  .projects { order: 2; }
+  .education { order: 3; }
+  .distinctions { order: 4; }
+  .leadership { order: 5; }
   h2 { margin-bottom: 16px; font-size: 1.43rem; }
   .position + .position, .project + .project { margin-top: 20px; }
   .position-heading { justify-content: space-between; }
   .position-heading h3 { flex: 1 1 200px; }
   .position-heading .period { flex-shrink: 1; }
-  .education { margin-top: 27px; }
 }
 @media (max-width: 360px) {
   .page { width: calc(100% - 36px); }
@@ -283,13 +268,13 @@ h3 {
   h2 { font-size: 14pt; margin-bottom: 9pt; }
   h3 { font-size: 10.5pt; }
   .lead { font-size: 16pt; }
-  .statement, .position p, .project p, .study p, .distinctions li { font-size: 10pt; }
+  .position p, .project p, .distinctions li { font-size: 10pt; }
   .location, .period { font-size: 9pt; }
   .introduction { grid-template-columns: 1fr; padding-bottom: 16pt; }
   .contact-panel { display: none; }
   .details { display: grid; grid-template-columns: 1.3fr 1fr; gap: 15pt 30pt; padding-top: 15pt; }
-  .leadership, .background { padding-top: 12pt; }
-  .position, .project, .study { break-inside: avoid; }
+  .column > section + section { margin-top: 13pt; padding-top: 12pt; }
+  .position, .project { break-inside: avoid; }
   .skip { display: none; }
 }
 
@@ -306,7 +291,7 @@ h3 {
 }
 .page-nav a:hover { color:var(--ink); border-bottom-color:var(--strong-line); }
 .page-nav a[aria-current="page"] {color:var(--ink);font-weight:700;border-bottom-color:var(--link);}
-.research-line { margin-top:9px; color:#404640; font-size:1rem;}
+.research-line { margin-top:15px; color:#404640; font-size:1rem;}
 .selected-code {margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line);}
 .project p.home-meta {font-size:.88rem;color:var(--quiet);margin-top:3px;}
 .projects .project + .project {margin-top:17px;}
